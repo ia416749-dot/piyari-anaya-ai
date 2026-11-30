@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piyari Anaya AI</title>
+<style>
+body{font-family:sans-serif;background:#ffeef5;margin:0;padding:0}
+.header{background:#ff4d8d;color:white;text-align:center;padding:20px}
+.header h1{margin:0}
+.chat{padding:15px;height:400px;overflow-y:auto}
+.msg{background:white;padding:10px;border-radius:10px;margin:10px 0}
+.me{background:#d1f7d1;text-align:right}
+.box{display:flex;padding:10px;background:white}
+input{flex:1;padding:12px;border-radius:20px;border:1px solid #ccc}
+button{padding:12px 18px;margin-left:5px;border:none;border-radius:20px;background:#ff4d8d;color:white}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>🌸 Piyari Anaya AI 🌸</h1>
+<p>Apki Personal Assistant</p>
+</div>
+<div class="chat" id="chat">
+<div class="msg">Assalam-o-Alaikum Ashfaq Bhai! Main Anaya hun. Bataiye main apki kya madad karun?</div>
+</div>
+<div class="box">
+<input id="input" placeholder="Yahan likhiye...">
+<button onclick="send()">Bhejein</button>
+</div>
+<script>
+function send(){
+let inp=document.getElementById('input');
+let chat=document.getElementById('chat');
+if(inp.value.trim()=="") return;
+chat.innerHTML+='<div class="msg me">'+inp.value+'</div>';
+let userText=inp.value.toLowerCase();
+let reply="Samajh gayi Ashfaq Bhai! Aap ne boht acha sawal kiya hai.";
+if(userText.includes("salam")) reply="Walaikum Assalam Ashfaq Bhai! Kaise hain aap?";
+else if(userText.includes("kaise ho")) reply="Main bilkul theek hun, shukriya! Aap sunayein?";
+else if(userText.includes("cricket")) reply="Cricket me Pakistan zindabad! Aap ko kis player ke bare me janna hai?";
+else if(userText.includes("parhai")) reply="Parhai me main apki poori madad karungi. Konsa subject hai?";
+else if(userText.includes("allah hafiz")) reply="Allah Hafiz Ashfaq Bhai! Phir baat hogi.";
+setTimeout(()=>{
+chat.innerHTML+='<div class="msg">'+reply+'</div>';
+chat.scrollTop=chat.scrollHeight;
+},500);
+inp.value="";
+}
+</script>
+</body>
+</html>
